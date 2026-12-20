@@ -1,0 +1,6 @@
+si\prodriver\api\ServisVir.class
+si\prodriver\api\model\Servis$TipEnum.class
+si\prodriver\api\model\Servis.class
+si\prodriver\api\model\ServisInput$TipEnum.class
+si\prodriver\api\model\ServisInput.class
+si\prodriver\api\ServisApi.class
