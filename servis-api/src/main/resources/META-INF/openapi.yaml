@@ -1,19 +1,23 @@
 openapi: "3.0.3"
+
 info:
   title: "Servis Service API"
   description: "Shranjevanje in branje podatkov o servisih avtomobila."
   version: "1.0.0"
+
 servers:
   - url: "http://localhost:8082/api/v1"
 
 paths:
+
   /uporabnik/{uporabnikId}/avto/{avtoId}/servis:
     parameters:
       - $ref: '#/components/parameters/UporabnikId'
       - $ref: '#/components/parameters/AvtoId'
+
     post:
       tags: [Servis]
-      summary: Posiljanje podatkov o servisu
+      summary: Dodajanje servisnega listka
       operationId: createServis
       requestBody:
         required: true
@@ -23,22 +27,23 @@ paths:
               $ref: '#/components/schemas/ServisInput'
       responses:
         '201':
-          description: Servis shranjen
+          description: Servisni listek uspešno ustvarjen
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Servis'
         '400':
-          description: Invalid input
+          description: Neveljavni vhodni podatki
         '404':
-          description: User or car not found
+          description: Uporabnik ali avtomobil ne obstaja
+
     get:
       tags: [Servis]
-      summary: Branje podatkov o servisu
+      summary: Pridobitev vseh servisnih listkov avtomobila
       operationId: getServisi
       responses:
         '200':
-          description: Seznam servisov
+          description: Seznam servisnih listkov
           content:
             application/json:
               schema:
@@ -46,9 +51,81 @@ paths:
                 items:
                   $ref: '#/components/schemas/Servis'
         '404':
-          description: User or car not found
+          description: Uporabnik ali avtomobil ne obstaja
+
+  /uporabnik/{uporabnikId}/avto/{avtoId}/servis/{servisId}:
+    parameters:
+      - $ref: '#/components/parameters/UporabnikId'
+      - $ref: '#/components/parameters/AvtoId'
+      - $ref: '#/components/parameters/ServisId'
+
+    get:
+      tags: [Servis]
+      summary: Pridobitev posameznega servisnega listka
+      operationId: getServisById
+      responses:
+        '200':
+          description: Servisni listek
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Servis'
+        '404':
+          description: Uporabnik, avtomobil ali servis ne obstaja
+
+    put:
+      tags: [Servis]
+      summary: Posodobitev servisnega listka
+      operationId: updateServis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServisInput'
+      responses:
+        '200':
+          description: Servisni listek uspešno posodobljen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Servis'
+        '400':
+          description: Neveljavni vhodni podatki
+        '404':
+          description: Uporabnik, avtomobil ali servis ne obstaja
+
+    delete:
+      tags: [Servis]
+      summary: Brisanje servisnega listka
+      operationId: deleteServis
+      responses:
+        '204':
+          description: Servisni listek uspešno izbrisan
+        '404':
+          description: Uporabnik, avtomobil ali servis ne obstaja
+
+  /uporabnik/{uporabnikId}/avto/{avtoId}/servis/status:
+    parameters:
+      - $ref: '#/components/parameters/UporabnikId'
+      - $ref: '#/components/parameters/AvtoId'
+
+    get:
+      tags: [Servis]
+      summary: Pridobitev podatkov o naslednjem servisu
+      operationId: getServisStatus
+      responses:
+        '200':
+          description: Podatki o naslednjem servisu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServisStatus'
+        '404':
+          description: Uporabnik ali avtomobil ne obstaja
 
 components:
+
   parameters:
     UporabnikId:
       name: uporabnikId
@@ -57,6 +134,7 @@ components:
       schema:
         type: string
         format: uuid
+
     AvtoId:
       name: avtoId
       in: path
@@ -64,36 +142,198 @@ components:
       schema:
         type: string
         format: uuid
+
+    ServisId:
+      name: servisId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
   schemas:
+
     ServisInput:
       type: object
-      required: [datum, tip]
+      required:
+        - servisNaKm
+        - opravljenDne
+        - vrstaOlja
+        - oljeVMotorju
+        - oljeVMenjalniku
+        - zavornaTekocina
+        - filterOlja
+        - filterZrakaMotorja
+        - filterGoriva
+        - filterZrakaKabine
+        - svecke
+        - zavoreSpredaj
+        - zavoreZadaj
+        - zobatiJermen
+        - klinastiJermen
+        - tekocinaZaStekla
+        - hladilnaTekocina
+
       properties:
-        datum:
-          type: string
-          format: date
-          example: '2026-10-15'
-        tip:
-          type: string
-          enum: [menjava_olja, pnevmatike, zavore, tehnicni_pregled, drugo]
-        kilometri:
+
+        servisNaKm:
           type: integer
           format: int64
+          minimum: 0
+          description: Kilometrina avtomobila ob opravljenem servisu
           example: 145000
+
+        opravljenDne:
+          type: string
+          format: date
+          description: Datum opravljenega servisa
+          example: "2026-10-15"
+
+        vrstaOlja:
+          type: string
+          description: Vrsta uporabljenega motornega olja
+          example: "5W-30"
+
+        oljeVMotorju:
+          type: boolean
+          description: Ali je bilo zamenjano olje v motorju
+          example: true
+
+        oljeVMenjalniku:
+          type: boolean
+          description: Ali je bilo zamenjano olje v menjalniku
+          example: false
+
+        zavornaTekocina:
+          type: boolean
+          description: Ali je bila zamenjana zavorna tekočina
+          example: false
+
+        filterOlja:
+          type: boolean
+          description: Ali je bil zamenjan filter olja
+          example: true
+
+        filterZrakaMotorja:
+          type: boolean
+          description: Ali je bil zamenjan filter zraka motorja
+          example: true
+
+        filterGoriva:
+          type: boolean
+          description: Ali je bil zamenjan filter goriva
+          example: false
+
+        filterZrakaKabine:
+          type: boolean
+          description: Ali je bil zamenjan filter zraka kabine
+          example: true
+
+        svecke:
+          type: boolean
+          description: Ali so bile zamenjane svečke
+          example: false
+
+        zavoreSpredaj:
+          type: boolean
+          description: Ali so bile opravljena dela na sprednjih zavorah
+          example: false
+
+        zavoreZadaj:
+          type: boolean
+          description: Ali so bila opravljena dela na zadnjih zavorah
+          example: false
+
+        zobatiJermen:
+          type: boolean
+          description: Ali je bil zamenjan zobati jermen
+          example: false
+
+        klinastiJermen:
+          type: boolean
+          description: Ali je bil zamenjan klinasti jermen
+          example: false
+
+        tekocinaZaStekla:
+          type: boolean
+          description: Ali je bila dolita tekočina za stekla
+          example: true
+
+        hladilnaTekocina:
+          type: boolean
+          description: Ali je bila dolita ali zamenjana hladilna tekočina
+          example: false
+
+        opomba:
+          type: string
+          description: Dodatna opomba o opravljenem servisu
+          example: "Pregled vozila in menjava olja."
+
+        naslednjiServisKm:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Kilometrina, pri kateri je predviden naslednji servis
+          example: 160000
+
+        naslednjiServisDatum:
+          type: string
+          format: date
+          description: Datum, do katerega je predviden naslednji servis
+          example: "2027-10-15"
+
+        servisOpravil:
+          type: string
+          description: Ime serviserja ali servisa
+          example: "Avtoservis Novak"
+
         strosek:
           type: number
-          format: double
-          description: Strošek v EUR
-          example: 89.9
-        opis:
-          type: string
-          example: Menjava olja in filtra
+          minimum: 0
+          description: Strošek servisa v EUR
+          example: 189.90
+
     Servis:
       allOf:
         - $ref: '#/components/schemas/ServisInput'
         - type: object
-          required: [id]
+          required:
+            - id
           properties:
             id:
               type: string
               format: uuid
+              description: Enolični identifikator servisnega listka
+
+    ServisStatus:
+      type: object
+      properties:
+        trenutniKm:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Trenutna kilometrina avtomobila
+
+        naslednjiServisKm:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Kilometrina naslednjega servisa
+
+        naslednjiServisDatum:
+          type: string
+          format: date
+          description: Datum naslednjega servisa
+
+        kmDoServisa:
+          type: integer
+          format: int64
+          description: Število kilometrov do naslednjega servisa
+
+        servisPoKilometrih:
+          type: boolean
+          description: Ali je servis že potreben glede na kilometrino
+
+        servisPoDatumu:
+          type: boolean
+          description: Ali je servis že potreben glede na datum

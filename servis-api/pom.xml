@@ -11,6 +11,7 @@
     </parent>
 
     <artifactId>servis-api</artifactId>
+    <packaging>quarkus</packaging>
 
     <dependencies>
         <dependency>
