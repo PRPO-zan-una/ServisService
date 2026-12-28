@@ -9,6 +9,7 @@ import si.prodriver.services.model.ServisZapis;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
 
 import java.time.LocalDate;
 import java.util.Comparator;
@@ -18,8 +19,13 @@ import java.util.UUID;
 @ApplicationScoped
 public class ServisStoritev {
 
+    private final ServisRepozitorij servisRepozitorij;
+
     @Inject
-    ServisRepozitorij servisRepozitorij;
+    public ServisStoritev(ServisRepozitorij servisRepozitorij) {
+        this.servisRepozitorij = servisRepozitorij;
+    }
+
 
     /**
      * Vrne vse servisne zapise za določen avtomobil.
@@ -36,6 +42,7 @@ public class ServisStoritev {
     /**
      * Ustvari nov servisni zapis.
      */
+    @Transactional
     public ServisZapis ustvari(
             UUID uporabnikId,
             UUID avtoId,
@@ -77,6 +84,7 @@ public class ServisStoritev {
     /**
      * Posodobi obstoječi servisni zapis.
      */
+    @Transactional
     public ServisZapis posodobi(
             UUID uporabnikId,
             UUID avtoId,
@@ -99,6 +107,7 @@ public class ServisStoritev {
         noviPodatki.setId(servisId);
         noviPodatki.setUporabnikId(uporabnikId);
         noviPodatki.setAvtoId(avtoId);
+        noviPodatki.setVersion(obstojeciServis.getVersion());
 
         servisRepozitorij.shrani(noviPodatki);
 
@@ -108,6 +117,7 @@ public class ServisStoritev {
     /**
      * Izbriše servisni zapis.
      */
+    @Transactional
     public void izbrisi(
             UUID uporabnikId,
             UUID avtoId,

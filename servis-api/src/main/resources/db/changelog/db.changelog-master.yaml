@@ -108,3 +108,16 @@ databaseChangeLog:
               - column:
                   name: strosek
                   type: DECIMAL(10,2)
+  - changeSet:
+      id: 002-add-version-to-servis
+      author: prodriver
+      changes:
+        - addColumn:
+            tableName: servis
+            columns:
+              - column:
+                  name: version
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false

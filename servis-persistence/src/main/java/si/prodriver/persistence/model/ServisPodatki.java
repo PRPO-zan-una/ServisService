@@ -4,10 +4,12 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
+
 
 @Entity
 @Table(name = "servis")
@@ -89,6 +91,10 @@ public class ServisPodatki {
     @Column(name = "strosek", precision = 10, scale = 2)
     private BigDecimal strosek;
 
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version;
+
     public ServisPodatki() {
     }
 
@@ -168,4 +174,9 @@ public class ServisPodatki {
 
     public BigDecimal getStrosek() { return strosek; }
     public void setStrosek(BigDecimal strosek) { this.strosek = strosek; }
+
+    public Long getVersion() { return version;}
+
+    public void setVersion(Long version) {this.version = version;}
+
 }

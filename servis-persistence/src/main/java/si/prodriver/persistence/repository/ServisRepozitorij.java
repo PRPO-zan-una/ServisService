@@ -4,7 +4,6 @@ import si.prodriver.persistence.model.ServisPodatki;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.transaction.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -24,12 +23,10 @@ public class ServisRepozitorij
                 .firstResultOptional();
     }
 
-    @Transactional
     public void shrani(ServisPodatki servis) {
         getEntityManager().merge(servis);
     }
 
-    @Transactional
     public boolean izbrisi(UUID avtoId, UUID servisId) {
         long izbrisanih = delete(
                 "avtoId = ?1 and id = ?2",

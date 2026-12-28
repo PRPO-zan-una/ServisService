@@ -20,8 +20,12 @@ import java.util.UUID;
 @ApplicationScoped
 public class ServisVir implements ServisApi {
 
+    private final ServisStoritev servisStoritev;
+
     @Inject
-    ServisStoritev servisStoritev;
+    public ServisVir(ServisStoritev servisStoritev) {
+        this.servisStoritev = servisStoritev;
+    }
 
     /**
      * Vrne vse servisne zapise za določen avtomobil.
