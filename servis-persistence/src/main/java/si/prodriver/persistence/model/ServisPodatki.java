@@ -1,44 +1,92 @@
 package si.prodriver.persistence.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
-/**
- * Podatkovni model servisnega zapisa.
- * Neodvisen je od API modelov.
- */
+@Entity
+@Table(name = "servis")
 public class ServisPodatki {
 
+    @Id
+    @Column(name = "id", nullable = false)
     private UUID id;
+
+    @Column(name = "uporabnik_id")
     private UUID uporabnikId;
+
+    @Column(name = "avto_id")
     private UUID avtoId;
 
+    @Column(name = "servis_na_km")
     private Long servisNaKm;
+
+    @Column(name = "opravljen_dne")
     private LocalDate opravljenDne;
+
+    @Column(name = "vrsta_olja")
     private String vrstaOlja;
 
+    @Column(name = "olje_v_motorju")
     private Boolean oljeVMotorju;
+
+    @Column(name = "olje_v_menjalniku")
     private Boolean oljeVMenjalniku;
+
+    @Column(name = "zavorna_tekocina")
     private Boolean zavornaTekocina;
+
+    @Column(name = "filter_olja")
     private Boolean filterOlja;
+
+    @Column(name = "filter_zraka_motorja")
     private Boolean filterZrakaMotorja;
+
+    @Column(name = "filter_goriva")
     private Boolean filterGoriva;
+
+    @Column(name = "filter_zraka_kabine")
     private Boolean filterZrakaKabine;
+
+    @Column(name = "svecke")
     private Boolean svecke;
+
+    @Column(name = "zavore_spredaj")
     private Boolean zavoreSpredaj;
+
+    @Column(name = "zavore_zadaj")
     private Boolean zavoreZadaj;
+
+    @Column(name = "zobati_jermen")
     private Boolean zobatiJermen;
+
+    @Column(name = "klinasti_jermen")
     private Boolean klinastiJermen;
+
+    @Column(name = "tekocina_za_stekla")
     private Boolean tekocinaZaStekla;
+
+    @Column(name = "hladilna_tekocina")
     private Boolean hladilnaTekocina;
 
+    @Column(name = "opomba")
     private String opomba;
 
+    @Column(name = "naslednji_servis_km")
     private Long naslednjiServisKm;
+
+    @Column(name = "naslednji_servis_datum")
     private LocalDate naslednjiServisDatum;
 
+    @Column(name = "servis_opravil")
     private String servisOpravil;
+
+    @Column(name = "strosek", precision = 10, scale = 2)
     private BigDecimal strosek;
 
     public ServisPodatki() {

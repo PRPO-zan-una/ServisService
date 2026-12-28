@@ -1,0 +1,110 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-servis
+      author: prodriver
+      changes:
+        - createTable:
+            tableName: servis
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: uporabnik_id
+                  type: UUID
+
+              - column:
+                  name: avto_id
+                  type: UUID
+
+              - column:
+                  name: servis_na_km
+                  type: BIGINT
+
+              - column:
+                  name: opravljen_dne
+                  type: DATE
+
+              - column:
+                  name: vrsta_olja
+                  type: VARCHAR(255)
+
+              - column:
+                  name: olje_v_motorju
+                  type: BOOLEAN
+
+              - column:
+                  name: olje_v_menjalniku
+                  type: BOOLEAN
+
+              - column:
+                  name: zavorna_tekocina
+                  type: BOOLEAN
+
+              - column:
+                  name: filter_olja
+                  type: BOOLEAN
+
+              - column:
+                  name: filter_zraka_motorja
+                  type: BOOLEAN
+
+              - column:
+                  name: filter_goriva
+                  type: BOOLEAN
+
+              - column:
+                  name: filter_zraka_kabine
+                  type: BOOLEAN
+
+              - column:
+                  name: svecke
+                  type: BOOLEAN
+
+              - column:
+                  name: zavore_spredaj
+                  type: BOOLEAN
+
+              - column:
+                  name: zavore_zadaj
+                  type: BOOLEAN
+
+              - column:
+                  name: zobati_jermen
+                  type: BOOLEAN
+
+              - column:
+                  name: klinasti_jermen
+                  type: BOOLEAN
+
+              - column:
+                  name: tekocina_za_stekla
+                  type: BOOLEAN
+
+              - column:
+                  name: hladilna_tekocina
+                  type: BOOLEAN
+
+              - column:
+                  name: opomba
+                  type: TEXT
+
+              - column:
+                  name: naslednji_servis_km
+                  type: BIGINT
+
+              - column:
+                  name: naslednji_servis_datum
+                  type: DATE
+
+              - column:
+                  name: servis_opravil
+                  type: VARCHAR(255)
+
+              - column:
+                  name: strosek
+                  type: DECIMAL(10,2)

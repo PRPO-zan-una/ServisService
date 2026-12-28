@@ -2,73 +2,41 @@ package si.prodriver.persistence.repository;
 
 import si.prodriver.persistence.model.ServisPodatki;
 
+import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 @ApplicationScoped
-public class ServisRepozitorij {
-
-    // Ključ je ID avtomobila, vrednost pa seznam njegovih servisov.
-    private final ConcurrentHashMap<UUID, List<ServisPodatki>> servisi =
-            new ConcurrentHashMap<>();
+public class ServisRepozitorij
+        implements PanacheRepositoryBase<ServisPodatki, UUID> {
 
     public List<ServisPodatki> najdiVse(UUID avtoId) {
-        List<ServisPodatki> seznam = servisi.get(avtoId);
-
-        if (seznam == null) {
-            return new ArrayList<>();
-        }
-
-        synchronized (seznam) {
-            return new ArrayList<>(seznam);
-        }
+        return find("avtoId", avtoId).list();
     }
+
 
     public Optional<ServisPodatki> najdiPoId(UUID avtoId, UUID servisId) {
-        List<ServisPodatki> seznam = servisi.get(avtoId);
-
-        if (seznam == null) {
-            return Optional.empty();
-        }
-
-        synchronized (seznam) {
-            return seznam.stream()
-                    .filter(servis -> servis.getId().equals(servisId))
-                    .findFirst();
-        }
+        return find("avtoId = ?1 and id = ?2", avtoId, servisId)
+                .firstResultOptional();
     }
 
+    @Transactional
     public void shrani(ServisPodatki servis) {
-        List<ServisPodatki> seznam = servisi.computeIfAbsent(
-                servis.getAvtoId(),
-                kljuc -> new ArrayList<>()
+        getEntityManager().merge(servis);
+    }
+
+    @Transactional
+    public boolean izbrisi(UUID avtoId, UUID servisId) {
+        long izbrisanih = delete(
+                "avtoId = ?1 and id = ?2",
+                avtoId,
+                servisId
         );
 
-        synchronized (seznam) {
-            seznam.removeIf(
-                    obstojeci -> obstojeci.getId().equals(servis.getId())
-            );
-
-            seznam.add(servis);
-        }
-    }
-
-    public boolean izbrisi(UUID avtoId, UUID servisId) {
-        List<ServisPodatki> seznam = servisi.get(avtoId);
-
-        if (seznam == null) {
-            return false;
-        }
-
-        synchronized (seznam) {
-            return seznam.removeIf(
-                    servis -> servis.getId().equals(servisId)
-            );
-        }
+        return izbrisanih > 0;
     }
 }
