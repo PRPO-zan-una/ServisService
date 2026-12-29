@@ -1,5 +1,4 @@
-# Keep the Docker context small; include only the packaged API module output.
-*
-!servis-api/
-!servis-api/target/
-!servis-api/target/**
+**/target
+**/.git
+**/.idea
+**/.vscode
